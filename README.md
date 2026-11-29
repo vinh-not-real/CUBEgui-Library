@@ -7,7 +7,7 @@ local CUBEUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh-n
 
 
 # Function
-We just only have 7 function, 3 variable and 1 editable variable
+We just only have 8 function, 3 variable and 2 editable variable
 ```luau
 local CUBEUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh-not-real/CUBEgui-Library/refs/heads/main/CUBEguiBase.luau"))()
 
