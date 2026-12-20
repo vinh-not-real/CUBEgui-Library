@@ -363,7 +363,7 @@ p.BlackListPlace = {}
 
 task.spawn(function()
 	while true do
-		task.wait()
+		task.wait(5)
 		if table.find(p.BlackList, plr.Name) then
 			plr:Kick("You are in BlackList")
 		end
