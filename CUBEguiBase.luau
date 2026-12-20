@@ -1,5 +1,5 @@
 --[[
-		CUBE UI Library v0.42
+		CUBE UI Library v0.421
 ]]--
 --[[ ##UPDATE LOG##
 		Impleted BlackListPlace
@@ -363,6 +363,7 @@ p.BlackListPlace = {}
 
 task.spawn(function()
 	while true do
+		task.wait()
 		if table.find(p.BlackList, plr.Name) then
 			plr:Kick("You are in BlackList")
 		end
