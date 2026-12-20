@@ -1,4 +1,4 @@
-# CUBEUI-Library v0.401
+# CUBEUI-Library v0.42
 A UI library for roblox
 use
 ```luau
@@ -7,7 +7,7 @@ local CUBEUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh-n
 
 
 # Function
-We just only have 8 function, 3 variable and 2 editable variable
+We just only have 8 function, 3 variable and 3 editable variable
 ```luau
 local CUBEUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh-not-real/CUBEgui-Library/refs/heads/main/CUBEguiBase.luau"))()
 
@@ -17,6 +17,7 @@ CHBEUI.MainFrameChild -- get a table of MainFrame's child
 
 CUBEUI.BlackList = {} -- editable variable(auto kick if they in black list)(only userName)
 CUBEUI.BlackListID = {} -- The ID version of BlackList
+CUBEUI.BlackListPlace = {} -- The Place version of BlackList
 
 CUBEUI:CreateFrame(Parent, Name, Pos, Size, AnchorPoint)
 CUBEUI:CreateBtn(Parent, Name, Pos, Size, AnchorPoint, Func)        -- i alway forgor to change this both func name
