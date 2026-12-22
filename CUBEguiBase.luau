@@ -55,7 +55,7 @@ ToggleGuiBtn.TextColor3 = Color3.new(100, 255, 100)
 ToggleGuiBtn.TextScaled = true
 local dragToggleDetector = Instance.new("UIDragDetector")
 dragToggleDetector.Parent = ToggleGuiBtn
-dragToogleDetector.Enabled = true
+dragToggleDetector.Enabled = true
 dragToggleDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
 dragToggleDetector.ResponseStyle = Enum.UIDragDetectorResponseStyle.Offset
 
@@ -434,7 +434,7 @@ function p:SetUpNotification(hozPos, verPos)
 		MessageText.AnchorPoint = Vector2.new(1,1)
 		MessageText.Size = UDim2.new(0.98,0,0.8,0)
 		local nodifyChild = nodifyContainer:GetChildren()
-		for i,v in ipairs(nodifyChild) then
+		for i,v in ipairs(nodifyChild) do
 			if v.LayoutOrder >= 5 then
 				v:Destroy()
 			end
