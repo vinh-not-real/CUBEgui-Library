@@ -1,5 +1,5 @@
 --[[
-		CUBE UI Library v0.42
+		CUBE UI Library v0.431
 ]]--
 --[[ ##UPDATE LOG##
 		Woah, NOTIFICATION
@@ -34,8 +34,6 @@ MainFrame.BorderSizePixel = 2
 MainFrame.Active = true
 local dragDetector = Instance.new("UIDragDetector")
 dragDetector.Parent = MainFrame
-dragDetector.ActivatedCursorIcon = nil
-dragDetector.CursorIcon = nil
 dragDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
 
 local ToggleGuiBtn = Instance.new("TextButton")
@@ -55,8 +53,6 @@ ToggleGuiBtn.TextColor3 = Color3.new(100, 255, 100)
 ToggleGuiBtn.TextScaled = true
 local dragGUIDetector = Instance.new("UIDragDetector")
 dragGUIDetector.Parent = ToggleGuiBtn
-dragGUIDetector.ActivatedCursorIcon = nil
-dragGUIDetector.CursorIcon = nil
 dragGUIDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
 
 ToggleGuiBtn.MouseButton1Click:Connect(function()
