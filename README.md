@@ -1,4 +1,4 @@
-# CUBEUI-Library v0.431
+# CUBEUI-Library v0.432
 A UI library for roblox
 use
 ```luau

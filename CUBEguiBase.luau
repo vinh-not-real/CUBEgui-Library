@@ -1,8 +1,8 @@
 --[[
-		CUBE UI Library v0.431
+		CUBE UI Library v0.432
 ]]--
 --[[ ##UPDATE LOG##
-		Woah, NOTIFICATION
+		I'm Hate UIDragDetector now
 ]]--
 
 local length = 30
@@ -34,7 +34,9 @@ MainFrame.BorderSizePixel = 2
 MainFrame.Active = true
 local dragDetector = Instance.new("UIDragDetector")
 dragDetector.Parent = MainFrame
+dragDetector.Enabled = true
 dragDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
+dragDetector.ResponseStyle = Enum.UIDragDetectorResponseStyle.Offset
 
 local ToggleGuiBtn = Instance.new("TextButton")
 ToggleGuiBtn.Parent = Screen
@@ -51,9 +53,11 @@ ToggleGuiBtn.TextScaled = true
 ToggleGuiBtn.Parent = Screen
 ToggleGuiBtn.TextColor3 = Color3.new(100, 255, 100)
 ToggleGuiBtn.TextScaled = true
-local dragGUIDetector = Instance.new("UIDragDetector")
-dragGUIDetector.Parent = ToggleGuiBtn
-dragGUIDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
+local dragToggleDetector = Instance.new("UIDragDetector")
+dragToggleDetector.Parent = ToggleGuiBtn
+dragToogleDetector.Enabled = true
+dragToggleDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
+dragToggleDetector.ResponseStyle = Enum.UIDragDetectorResponseStyle.Offset
 
 ToggleGuiBtn.MouseButton1Click:Connect(function()
 	MainFrame.Visible = not MainFrame.Visible
