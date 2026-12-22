@@ -32,11 +32,7 @@ MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
 MainFrame.BorderColor3 = Color3.fromRGB(100, 255, 100)
 MainFrame.BorderSizePixel = 2
 MainFrame.Active = true
-local dragDetector = Instance.new("UIDragDetector")
-dragDetector.Parent = MainFrame
-dragDetector.Enabled = true
-dragDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
-dragDetector.ResponseStyle = Enum.UIDragDetectorResponseStyle.Offset
+MainFrame.Draggable = true
 
 local ToggleGuiBtn = Instance.new("TextButton")
 ToggleGuiBtn.Parent = Screen
@@ -53,11 +49,7 @@ ToggleGuiBtn.TextScaled = true
 ToggleGuiBtn.Parent = Screen
 ToggleGuiBtn.TextColor3 = Color3.new(100, 255, 100)
 ToggleGuiBtn.TextScaled = true
-local dragToggleDetector = Instance.new("UIDragDetector")
-dragToggleDetector.Parent = ToggleGuiBtn
-dragToggleDetector.Enabled = true
-dragToggleDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
-dragToggleDetector.ResponseStyle = Enum.UIDragDetectorResponseStyle.Offset
+ToggleGuiBtn.Draggable = true
 
 ToggleGuiBtn.MouseButton1Click:Connect(function()
 	MainFrame.Visible = not MainFrame.Visible
@@ -435,7 +427,7 @@ function p:SetUpNotification(hozPos, verPos)
 		MessageText.Size = UDim2.new(0.98,0,0.8,0)
 		local nodifyChild = nodifyContainer:GetChildren()
 		for i,v in ipairs(nodifyChild) do
-			if v.LayoutOrder >= 5 then
+			if v.LayoutOrder >= 5 and v:IsA("Frame") then
 				v:Destroy()
 			end
 			v.LayoutOrder += 1
