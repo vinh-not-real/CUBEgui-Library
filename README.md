@@ -7,7 +7,7 @@ local CUBEUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh-n
 
 
 # Function
-We just only have 8 function, 3 variable and 3 editable variable
+We just only have 9 function, 3 variable and 3 editable variable
 ```luau
 local CUBEUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh-not-real/CUBEgui-Library/refs/heads/main/CUBEguiBase.luau"))()
 
@@ -27,4 +27,6 @@ CUBEUI:AddTextLabel(Target, Name, Text, TextSize) -- TextSize must > 10 or the f
 CUBEUI:CreateToggle(Parent, Name, Pos, Size, AnchorPoint, Default, Func)
 CUBEUI:CreateDropdown(Parent, Name, Pos, Size, AnchorPoint, Options, Default, Func(Value), AutoReload)  -- Options had format like table
 CUBEUI:CreateToggleTBtn(Parent, Name, Pos, Size, Anchor, TextTrue, TextFalse, Default, Func) -- a toggle btn with text on it
+local nodify = CUBEUI:SetupNodification(Xpos, Ypos) -- use string with x = ["Left" or "Right"] and y = ["Top" or "Down"]
+nodify:FireNodification(Title, Message, Time)
 ```
