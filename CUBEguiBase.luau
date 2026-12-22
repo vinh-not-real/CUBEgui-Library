@@ -1,8 +1,8 @@
 --[[
-		CUBE UI Library v0.421
+		CUBE UI Library v0.42
 ]]--
 --[[ ##UPDATE LOG##
-		Impleted BlackListPlace
+		Woah, NOTIFICATION
 ]]--
 
 local length = 30
@@ -32,7 +32,11 @@ MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
 MainFrame.BorderColor3 = Color3.fromRGB(100, 255, 100)
 MainFrame.BorderSizePixel = 2
 MainFrame.Active = true
-MainFrame.Draggable = true
+local dragDetector = Instance.new("UIDragDetector")
+dragDetector.Parent = MainFrame
+dragDetector.ActivatedCursorIcon = nil
+dragDetector.CursorIcon = nil
+dragDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
 
 local ToggleGuiBtn = Instance.new("TextButton")
 ToggleGuiBtn.Parent = Screen
@@ -49,7 +53,11 @@ ToggleGuiBtn.TextScaled = true
 ToggleGuiBtn.Parent = Screen
 ToggleGuiBtn.TextColor3 = Color3.new(100, 255, 100)
 ToggleGuiBtn.TextScaled = true
-ToggleGuiBtn.Draggable = true
+local dragGUIDetector = Instance.new("UIDragDetector")
+dragGUIDetector.Parent = ToggleGuiBtn
+dragGUIDetector.ActivatedCursorIcon = nil
+dragGUIDetector.CursorIcon = nil
+dragGUIDetector.DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane
 
 ToggleGuiBtn.MouseButton1Click:Connect(function()
 	MainFrame.Visible = not MainFrame.Visible
@@ -314,7 +322,6 @@ function p:CreateDropdown(Parent, Name, Pos, Size, Anchor, Options, Default, Fun
 
 	RefreshDropdown(Options)
 
-	-- Trả về thêm hàm Refresh để dùng sau
 	local DropdownObject = {
 		Frame = DropdownFrame,
 		Refresh = RefreshDropdown
@@ -335,6 +342,7 @@ function p:CreateToggleTBtn(Parent, Name, Pos, Size, Anchor, TextT, TextF, Defau
 	TextBtn.BorderSizePixel = 2
 	TextBtn.Font = Enum.Font.Code
 	TextBtn.TextScaled = true
+	TextBtn.TextColor3 = Color3.new(1,1,1)
 	TextBtn.Parent = Parent or MainFrame
 
 	local Value = Default or false
@@ -355,6 +363,92 @@ function p:CreateToggleTBtn(Parent, Name, Pos, Size, Anchor, TextT, TextF, Defau
 	return TextBtn
 end
 
+-- ==================== Nodification Systems ====================
+function p:SetUpNotification(hozPos, verPos)
+
+	local function returnPosition(xPos, yPos)
+		local xValue = {
+			["Right"] = 1,
+			["Left"] = 0
+		}
+		local yValue = {
+			["Top"] = 0,
+			["Bottom"] = 1
+		}
+		local returnValue = {
+			UDim2X = xValue[xPos],
+			AnchorX = xValue[xPos],
+			UDim2Y = yValue[yPos],
+			AnchorY = yValue[yPos]
+		}
+		return returnValue
+	end
+
+	local n = {}
+	local yPos, xPos = verPos or "Top", hozPos or "Right"
+	local valideX = {"Right", "Left"}
+	local valideY = {"Top", "Bottom"}
+	if not table.find(valideX, xPos) or not table.find(valideY, yPos) then warn("Wrong pos") return false end
+	local nodifyContainer = Instance.new("Frame")
+	nodifyContainer.Parent = Screen
+	nodifyContainer.Name = "NodifyContainer"
+	local c = returnPosition(xPos, yPos)
+	if yPos == "Top" and xPos == "Left" then
+		nodifyContainer.Position = UDim2.new(c.UDim2X, 0, c.UDim2Y, 52)
+	else
+		nodifyContainer.Position = UDim2.new(c.UDim2X, 0, c.UDim2Y, 0)
+	end
+	nodifyContainer.Size = UDim2.new(0, 300, 1, 0)
+	nodifyContainer.AnchorPoint = Vector2.new(c.AnchorX, c.AnchorY)
+	nodifyContainer.BackgroundTransparency = 1
+	nodifyContainer.Active = true
+
+	local UIListNodify = Instance.new("UIListLayout")
+	UIListNodify.Parent = nodifyContainer
+	UIListNodify.SortOrder = Enum.SortOrder.LayoutOrder
+	UIListNodify.Padding = UDim.new(0, 4)
+	if yPos == "Top" then
+		UIListNodify.VerticalAlignment = Enum.VerticalAlignment.Top
+	else
+		UIListNodify.VerticalAlignment = Enum.VerticalAlignment.Bottom
+	end
+
+	-- Function inside a function
+	function n:FireNotification(Title, Message, Time)
+		local nodifyFrame = Instance.new("Frame")
+		nodifyFrame.Name = "Nodification"
+		nodifyFrame.Parent = nodifyContainer
+		nodifyFrame.Size = UDim2.new(1, 0, 0.2, 0)
+		nodifyFrame.AnchorPoint = Vector2.new(c.AnchorX, c.AnchorY)
+		nodifyFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+		nodifyFrame.BorderColor3 = Color3.fromRGB(100, 255, 100)
+		nodifyFrame.BorderSizePixel = 2
+		local TitleText = Instance.new("TextLabel")
+		TitleText.Name = "Title"
+		TitleText.Text = Title or "Just Title"
+		TitleText.TextSize = 40
+		local MessageText = Instance.new("TextLabel")
+		MessageText.Name = "Message"
+		MessageText.Text = Message or "there is no Message :("
+		MessageText.TextSize = 20
+		MessageText.AnchorPoint = Vector2.new(1,1)
+		MessageText.Size = UDim2.new(0.98,0,0.8,0)
+		local nodifyChild = nodifyContainer:GetChildren()
+		for i,v in ipairs(nodifyChild) then
+			if v.LayoutOrder >= 5 then
+				v:Destroy()
+			end
+			v.LayoutOrder += 1
+		end
+		nodifyFrame.LayoutOrder = 0
+		task.spawn(function()
+			task.wait(Time or 1)
+			nodifyFrame:Destroy()
+		end)
+	end
+	return n
+end
+
 -- ==================== Variables ====================
 p.MainFrameChild = MainFrame:GetChildren()
 p.BlackList = {}
@@ -372,7 +466,7 @@ task.spawn(function()
 			plr:Kick("Your ID are in BlackList")
 		end
 		if table.find(p.BlackListPlace, placeId) then
-			Screen:Distroy()
+			Screen:Destroy()
 		end
 	end
 end)
